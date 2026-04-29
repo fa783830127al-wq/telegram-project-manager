@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: project-manager-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m backend.main
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: RENDER_EXTERNAL_URL
+        fromFullServiceUrl: true
+      - key: ADMIN_ID
+        sync: false
+      - key: GOOGLE_CREDENTIALS_JSON
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./data/project_manager.db
+    disk:
+      name: sqlite-data
+      mountPath: /home/ubuntu/project_manager/data
+      sizeGB: 1
