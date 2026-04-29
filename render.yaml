@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: telegram-project-manager
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: RENDER_EXTERNAL_URL
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: DB_PATH
+        value: /opt/render/project/data/project_management.db
+    disk:
+      name: project-data
+      mountPath: /opt/render/project/data
+      sizeGB: 1
